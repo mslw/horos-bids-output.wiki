@@ -13,6 +13,10 @@ Welcome to the osirix-bids-output wiki!
 * Fieldmaps are currently assumed to come in a form of a phasediff and 2 magnitude images, all with the same series name (this is what we get from our Siemens Trio scanner). A similar logic as above is applied to the triplets of series.
 * Additionally, you can enter the minimum number of images in a bold series. The plugin will ignore bold runs with less than the given number of volumes (may be helpful in discarding re-started epi runs).
 * Keep in mind that if you gave distinct names to all runs of your task, you will have to specify the run label for each one of them. The plugin operates on sequence names and annotates them according to your input.
+* You can also set session name and rename subjects by clicking Subject & session rules. For a more datailed explanation, see the [regular expressions page](regular_expressions.md). These are the options for sessions:
+    * fixed - given label will be assigned to all exported data
+    * infer from subject name - you may specify a regular expression, which will be used to extract session label from subject name
+    * infer from series name - as above, but this time series names are checked
 * Task name will be added to JSON files accompanying bold files (in the obligatory TaskName field). Task label (part of filename) will be derived from task name by removing non-alphanumeric characters, as described in the BIDS spec. All other fields should be specified as labels.
 * Keep in mind that the plugin does not perform any validation of your input.
 
@@ -38,7 +42,6 @@ Click "Export to BIDS". Wait as DICOMs are copied and dcm2niix is being called.
 ## Known limitations
 
 1. Not all BIDS suffixes and terms are available in the GUI.
-2. If a series name occurs multiple times for a given subject code, it is assumed to be a case of multiple runs (rather than sessions). To export multiple sessions you have to export them one at a time, specifying session number manually (or use different series names across different sessions).
-3. Field maps are handled only in the case of one phasediff and two magnitude images (based on the Siemens Trio output). Phasediff and magnitude are recognized based on the DICOM ImageType (0008, 0008) tag. Magnitude 1/2 are recognized based on the DICOM EchoTime (0018, 0081) tag, with index 1 assigned to the shorter TE.
-4. With several exceptions, the json sidecars are raw dcm2niix output. The exceptions are: EchoTime field (in phasediff sidecar), TaskName field (in bold sidecar) and the deletion of sidecars for magnitude images (fieldmap).
-5. As a feature, dcm2niix updates its defaults every time it is being run. The plugin calls dcm2niix with a fixed filename, so the defaults get overwritten. Later releases of dcm2niix will most likely implement a flag to disable this behaviour.
+2. Field maps are handled only in the case of one phasediff and two magnitude images (based on the Siemens Trio output). Phasediff and magnitude are recognized based on the DICOM ImageType (0008, 0008) tag. Magnitude 1/2 are recognized based on the DICOM EchoTime (0018, 0081) tag, with index 1 assigned to the shorter TE.
+3. With several exceptions, the json sidecars are raw dcm2niix output. The exceptions are: EchoTime field (in phasediff sidecar), TaskName field (in bold sidecar) and the deletion of sidecars for magnitude images (fieldmap).
+4. As a feature, dcm2niix updates its defaults every time it is being run. The plugin calls dcm2niix with a fixed filename, so the defaults get overwritten. Later releases of dcm2niix will most likely implement a flag to disable this behaviour.
