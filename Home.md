@@ -5,7 +5,7 @@ Welcome to the osirix-bids-output wiki!
 1. Select the required studies. Click Plugins -> Database -> BIDS Output. The plugin will find all unique sequence names across the studies and list them.
 
 2. Fill in information telling what each study means, then click save mapping and continue.
-[[https://github.com/mslw/osirix-bids-output/blob/master/images/general%20mapping%20window.png]]
+[[images/general_mapping_window.png]]
 * If no suffix is chosen, series with a given name will be omitted during export.
 * If a series with a given name occurs more than once for a given subject (and is not a fieldmap), there are two possibilities:
     * if run label was not specified, run numbers will be automatically generated
