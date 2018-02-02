@@ -21,7 +21,7 @@ Welcome to the osirix-bids-output wiki!
 * Keep in mind that the plugin does not perform any validation of your input.
 
 3. A summary of found series will be presented:
-[[https://github.com/mslw/osirix-bids-output/blob/master/images/mapping%20summary%20window.png]]
+[[images/mapping_summary_window.png]]
 Set the path to dcm2niix. If an executable is found at `~/dcm2niix`, it will be filled in as default.
 Set the path to where BIDS root will be located. You can create new directories.
 Optionally check "Use compression" to write .nii.gz files.
@@ -30,7 +30,7 @@ Click "Export to BIDS". Wait as DICOMs are copied and dcm2niix is being called.
 4. Behind the scenes, the plugin works in the following way. First, it creates a temporary, hidden `.dicom` folder in the BIDS root. Then, one series at a time, it copies dicoms there, runs dcm2niix, and removes the copy of dicoms. Finally, the temporary folder is erased.
 
 5. The example BIDS folder looks as follows:
-[[https://github.com/mslw/osirix-bids-output/blob/master/images/tree.png]]
+[[images/tree.png]]
 
 6. The result is a bare-bones BIDS dataset. The primary aim of the plugin is to help with exporting and sorting the imaging data. Although the output as it comes is likely to pass the [BIDS validator](https://github.com/INCF/bids-validator) without errors, some additional curation will be needed to make the dataset complete and useful. Follow the BIDS specification for the details. The most important points are listed below:
 * First and foremost, task imaging data requires event .tsv files to be included (unless it is a resting state).
