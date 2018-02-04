@@ -11,11 +11,11 @@ Welcome to the osirix-bids-output wiki!
     * if run label was not specified, run numbers will be automatically generated
     * if run number was specified, a re-start of acquisition will be assumed and all sessions but the last will be discarded.
 * Fieldmaps are currently assumed to come in a form of a phasediff and 2 magnitude images, all with the same series name (this is what we get from our Siemens Trio scanner). A similar logic as above is applied to the triplets of series.
-* Additionally, you can enter the minimum number of images in a bold series. The plugin will ignore bold runs with less than the given number of volumes (may be helpful in discarding re-started epi runs).
+* Additionally, you can enter the minimum number of images in a bold series. The plugin will ignore bold runs with less than the given number of volumes (may be helpful in discarding re-started functional runs).
 * Keep in mind that if you gave distinct names to all runs of your task, you will have to specify the run label for each one of them. The plugin operates on sequence names and annotates them according to your input.
 * You can also set session name and rename subjects by clicking Subject & session rules. For a more detailed explanation, see the [[regular expressions page|Regular expressions]]. These are the options for sessions:
     * fixed - given label will be assigned to all exported data
-    * infer from subject name - you may specify a regular expression, which will be used to extract session label from subject name
+    * infer from subject name - you may specify a regular expression which will be used to extract session label from subject name
     * infer from series name - as above, but this time series names are checked
 * Task name will be added to JSON files accompanying bold files (in the obligatory TaskName field). Task label (part of filename) will be derived from task name by removing non-alphanumeric characters, as described in the BIDS spec. All other fields should be specified as labels.
 * Keep in mind that the plugin does not perform any validation of your input.
