@@ -15,7 +15,7 @@ Welcome to the osirix-bids-output wiki!
 * Task name will be added to JSON files accompanying bold files (in the obligatory TaskName field). Task label (part of filename) will be derived from task name by removing non-alphanumeric characters, as described in the BIDS spec. All other fields should be specified as labels.
 * Using task names from [Coginitive Atlas](https://www.cognitiveatlas.org) whenever possible is recommended.
 * Additionally, you can enter the minimum number of images in a bold series. The plugin will ignore bold runs with less than the given number of volumes (may be helpful in discarding re-started functional runs).
-* Clicking *Subject & session rules* will let you set session names and rename subjects. For a more detailed explanation, see the [[subject and session rules page|Subjects and session labels]].
+* Clicking *Subject & session rules* will let you set session names and rename subjects. For a more detailed explanation, see the [[subject and session rules page|Subject and session labels]].
 * Clicking *Dataset description* will show a popover where you can fill in all fields of the obligatory dataset_description.json file. Of those fields, only two (Name and BIDS version) are required. You can skip writing the dataset_description.json file (e.g. when you are adding files to an already existing dataset) by ticking *don't create* in the popover. In the JSON file, *Authors* and *References and Links* fields should contain lists; you can separate the elements with a semi-colon (and no additional spaces).
 * Keep in mind that the plugin does not perform any validation of your input.
 
