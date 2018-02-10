@@ -16,7 +16,7 @@ Welcome to the osirix-bids-output wiki!
 * Using task names from [Coginitive Atlas](https://www.cognitiveatlas.org) whenever possible is recommended.
 * Additionally, you can enter the minimum number of images in a bold series. The plugin will ignore bold runs with less than the given number of volumes (may be helpful in discarding re-started functional runs).
 * Clicking *Subject & session rules* will let you set session names and rename subjects. For a more detailed explanation, see the [[regular expressions page|Regular expressions]].
-* Clicking Dataset description will show a popover where you can fill in all fields of the obligatory dataset_description.json file. Of those fields, only two (Name and BIDS version) are required. You can skip writing the dataset_description.json file (e.g. when you are adding files to an already existing dataset) by ticking *don't create* in the popover. In the JSON file, *Authors* and *References and Links* fields should contain lists; you can separate the elements with a semi-colon (and no additional spaces).
+* Clicking *Dataset description* will show a popover where you can fill in all fields of the obligatory dataset_description.json file. Of those fields, only two (Name and BIDS version) are required. You can skip writing the dataset_description.json file (e.g. when you are adding files to an already existing dataset) by ticking *don't create* in the popover. In the JSON file, *Authors* and *References and Links* fields should contain lists; you can separate the elements with a semi-colon (and no additional spaces).
 * Keep in mind that the plugin does not perform any validation of your input.
 
 3. A summary of found series will be presented:

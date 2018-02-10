@@ -1,10 +1,11 @@
-# Regular expressions
-##  Setting session label and renaming subjects
+# Setting session label and renaming subjects
+
 The plugin lets you set session label in a several ways. You can also modify subject labels. The popover under Subject & session rules button probably requires some explanation.
 
 [[images/subject_session_rules.png]]
 
-Matching and replacing uses regular expressions (sequences of characters which define a pattern). In most cases, they will be will be very simple, such as `(pre|post)` (one of the two words, either pre or post) or `_([a-z]*)$` (a set of letters between an underscore and the end of a string). Should you require a more complex pattern, you can use the tables 1 - 3 in [Apple documentation](https://developer.apple.com/documentation/foundation/nsregularexpression#1965589) for reference.
+## Regular expressions
+To rename subjects and set session labels you will use regular expressions (sequences of characters which define a pattern). In most cases, they will be will be very simple, such as `(pre|post)` (one of the two words, either pre or post) or `_([a-z]*)$` (a set of lowercase letters between an underscore and the end of a string). Should you require a more complex pattern, you can use the tables 1 - 3 in [Apple documentation](https://developer.apple.com/documentation/foundation/nsregularexpression#1965589) for reference.
 
 Here are some examples of elements you may use to build regular expressions:
 * `^` - the beginning of a string
@@ -16,40 +17,92 @@ Here are some examples of elements you may use to build regular expressions:
 * `[a-z]+` - letters from the set between a and z occurring one or more times
 * `subject-01` - literally the string subject-01
 * `subject-[0-9]+` - the string subject- followed by one or more digits
+* `(...)` - use brackets to create a *capture group*, which may be referenced later by using `$1` (first capture group), `$2` (second capture group) and so on.
 
-### Setting session labels
-There are three options for setting session labels:
-1. Fixed: all exported files come from the same session. If you leave it empty, it means that there are no sessions (and the structure will not have a session level).
 
-2. Infer from subject name: can be used if session label was a part of subject name. No specific name format format is assumed. You have to enter a regular expression with one capture group. The match of this group will be removed from subject name and used as the session label.
+## Use cases
+### Default behaviour
+If you don't use the *Subject & sessions rules* button, the subject name from DICOM file will be used as the subject label (non-alphanumeric characters will be stripped). The dataset will be created without sessions.
 
-For example, if subject names are `mystudy_pre_01` and `mystudy_post_01` (pre and post being the session name), one of the possible expressions is `mystudy_(pre|post)_[0-9]*`. The expression matches the whole subject name and the capture group contains either pre or post. Both subject names will then be reduced to mystudy__01 (and can be further altered in the next step). If the expression does not result in a match, session label is set to 'unknown'.
+### Renaming subjects without creating sessions.
+If you simply wish to rename subjects, you can leave the *Session label* field empty and follow the instructions in *Defining patterns in subject names and using them* below.
 
-3. Infer from series name: can be used if session label was entered as part of series name. You have to enter a regular expression with one capture group, which will be used to extract session label (in a similar way as before). For each study, the regular expression will be matched against all series names until the first match is found (so it is sufficient to have the session label in only one series). The session label will then be used for the whole study. This option is provided for behaviour consistent with heudiconv.
+### Creating session labels from series names.
+Instead of coding session using subject name, you might use sequence names for that purpose (while keeping subject name consistent across sessions). In this case you should add `ses_<session_label>` to at least one sequence name. In this case you should tick the *look for _ses label in DICOM series names* checkbox.
 
-### Renaming subjects
-It is likely that you may wish the DICOM subject name to be modified when creating subject label. You may do this by specifying a pattern to be replaced (behind the scenes, the plugin uses a `StringByReplacingMatchesInString withTemplate` method with the arguments you supply). The 'with' string may be empty (meaning that the matched expression is removed from the label).
+Doing so will make the plugin search all sequence names from a given DICOM-study until it finds a match for the `_ses-[a-zA-Z0-9]` pattern. This will assign the session label to the whole study (such behaviour is aimed to mimic heudiconv defaults). If the pattern can't be found, the session label is set to `unknown`.
 
-If session label was inferred from subject name, then the session label is already removed from subject name. Furthermore, all non-alphanumeric characters will be removed automatically when the subject label is being created.
+You may still rename subjects - ses the description and examples below.
 
-To use the previous example, you may wish to keep only numeric labels for your subjects. Since this is done after series label gets extracted, replacing `mystudy` (or `mystudy__`) with an empty string will result in `01` subject label.
+### Creating a fixed session label.
+If you want to create a fixed session label (this may happen if you want to export one session at a time and manually merge those sessions into one dataset), you should specify a pattern for subject name (this could be as simple as `.*`) and enter the desired session label verbatim.
+
+### Using dicom subject name to create both subject and series label
+This is the primary use case. See the section below for explanations.
+
+## Defining patterns in subject names and using them
+The *Subject and session rules* popover has three fields: *Pattern*, *Subject label* and *Session label*.
+
+To use the functionality, you should enter the following:
+* Pattern - the regular expression that will be matched against each subject name.
+* Subject label - subject label template. You may use `$1`, `$2`, etc. to reference capture groups from the regular expression above.
+* Session label - session label template. You may use `$1`, `$2`, etc. to reference capture groups from the regular expression above.
+
+Technically speaking, the plugin uses the `[NSRegularExpression replacementStringForResult:match inString:subjectName offset:0 template:template]` [method](https://developer.apple.com/documentation/foundation/nsregularexpression/1414859-replacementstring) to generate both subject and session label. You have to supply both the regular expression producing `match` and the `template`.
+
+See the examples below for further explanation.
 
 ## Examples
-### Example 1: session name in last letter
-* Subject names: `mystudy-01-a`, `mystudy-01-b`, `mystudy-01-c`
-* Regular expression: `([abc])$` - one letter (a, b or c) at the end of the string, the letter is captured
-  * this captures a, b, and c respectively; subject names are reduced to mystudy-01-
-  * if no substitution is performed, this will result in `mystudy01` subject label
-* Replace `mystudy` with (empty)
-  * this leaves only `-01-`, but the non-alphanumeric characters are removed anyway, resulting in `01` label
-### Example 2: replacement with a complex template
-The objective-c replacement method works with so-called templates, where you can reference subsequent capture groups in the pattern by $1, $2, etc. This comes useful in the following example.
-* Subject names: `Chr_W20R_Pilot`, `Chr_W20G_Pilot`, `Chr_W20B_Pilot`
-  * The letters R, G, B are session names, W20 is the subject label, both Chr and Pilot were used to identify the study, but are no longer needed.
-* Regular expression: `([RGB])_Pilot` - the letter R, G or B before `_Pilot`, only the letter is captured
-  * this captures R, G, and B respectively, reducing subject names to `Chr_W20_Pilot`
-  * if no substitution is performed, this will result in a clumsy `ChrW20Pilot` subject label
-* Replace `Chr_([A-Z0-9]*)_Pilot` with `$1`
-  * the expression matches the whole subject name
-  * the capture group captures multiple capital letters or numbers placed between underscores - in this case the desired subject label, `W20`
-  * the content of the first (and only) capture group becomes the subject label, `W20`
+### Example 1: session name in last letter, discard part of the name
+* Subject names: `mystudy-01-a`, `mystudy-01-b`, `mystudy-01-c`, `mystudy-02-a`, …
+  * session labels are *a*, *b* and *c*
+  * subject labels are *01*, *02*, etc
+* Pattern: `mystudy-([0-9]+)-([abc])$`
+  * first capture group contains at least one digits
+  * second capture group contains one of the letters abc
+  * the capture groups are separated by a dash and before them there is `mystudy-`
+* subject label: `$1`
+  * this means: take contents of the first capture group
+* session label: `$2`
+  * this means: take contents of the second capture group
+
+### Example 2: a bit more complex pattern
+* Subject names: `Chr_W20R_Pilot`, `Chr_W20G_Pilot`, `Chr_W20B_Pilot`, `Chr_P03R_Pilot`, …
+  * session labels are *R*, *G*, *B* (like colours)
+  * subject labels are *W20* and *P03* (in general: one letter, W or P, followed by a number)
+  * both *Chr_* and *_Pilot* parts were used to distinguish the study from other studies, but now they can be discarded
+* Pattern: `Chr_([WP][0-9+])([RGB])`
+  * first capture group contains one of the letters *[WP]* followed by one or more digits
+  * second capture group contains one of the letters *[RGB]*
+  * the capture groups are preceded by `mystudy-`
+* subject label: `$1`
+  * this means: take contents of the first capture group
+* session label: `$2`
+  * this means: take contents of the second capture group
+
+### Example 3: all subjects from the same session (but we want to keep the session level in the structure)
+* Subject names: `mystudy-01`, `mystudy-01`, …
+  * subject labels are *01*, *02*, etc.
+  * session label is *first* (we are planning to acquire session named *second* and extend our dataset later)
+  * we used *mystudy* to distinguish the study from other studies, but now this part can be discarded
+* Pattern: `([0-9]+)`
+  * the first and only capture group contains one or more digits
+* subject label: `$1`
+  * this means: take contents of the first capture group
+* session label: `first`
+  * this means, literally: `first`
+
+### Example 4: a slightly twisted case
+* Subject names: `group-exp-sub-01-ses-pre`, `group-exp-sub-01-ses-post`, `group-con-sub-01-ses-pre`, `group-con-sub-01-ses-post`, `group-exp-sub-02-ses-pre`, …
+  * session labels are *pre* and *post*
+  * subject labels are *myexp01*, *mycon01*, *myexp02*, etc (*exp*/*con* and the number are already in the name, but for some reason we want to append *my*)
+  * luckily, we were consistent with naming patterns
+* Pattern: `group-(exp|con)-sub-([0-9]+)-ses-(pre|post)`
+  * first capture group contains either *exp* or *con*
+  * second capture group contains one or more digits
+  * third capture group contains either *pre* or *post*
+  * there capture groups are separated by strings with a fixed content
+* subject label: `my$1$2`
+  * this means: concatenate `my` and the contents of first and second capture groups
+* session label: `$3`
+  * this means: take contents of the third capture group
