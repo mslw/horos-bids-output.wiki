@@ -30,7 +30,7 @@ If you simply wish to rename subjects, you can leave the *Session label* field e
 ### Creating session labels from series names.
 Instead of coding session using subject name, you might use sequence names for that purpose (while keeping subject name consistent across sessions). If that's the case, you should add `ses_<session_label>` to at least one sequence name. In this case you should tick the *look for _ses-label in DICOM series names* checkbox.
 
-Doing so will make the plugin search all sequence names from a given DICOM-study until it finds a match for the `_ses-[a-zA-Z0-9]` pattern. This will assign the session label to the whole study (such behaviour is aimed to mimic heudiconv defaults). If the pattern can't be found, the session label is set to `unknown`.
+Doing so will make the plugin search all sequence names from a given DICOM-study until it finds a match for the `_ses-([a-zA-Z0-9]*)` pattern. This will assign the session label to the whole study (such behaviour is aimed to mimic heudiconv defaults). If the pattern can't be found, the session label is set to `unknown`.
 
 You may still rename subjects - see the description and examples below.
 
