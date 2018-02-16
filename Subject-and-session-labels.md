@@ -73,7 +73,7 @@ The examples below should make it clearer.
   * subject labels are *W20* and *P03* (in general: one letter, W or P, followed by a number)
   * session labels are *R*, *G*, *B* (like colours)
   * both *Chr_* and *_Pilot* parts were used to distinguish the study from other studies, but now they can be discarded
-* Pattern: `Chr_([WP][0-9+])([RGB])`
+* Pattern: `Chr_([WP][0-9]+)([RGB])`
   * first capture group contains one of the letters *[WP]* followed by one or more digits
   * second capture group contains one of the letters *[RGB]*
   * the capture groups are preceded by `Chr-`
