@@ -32,6 +32,8 @@ Instead of coding session using subject name, you might use sequence names for t
 
 Doing so will make the plugin search all sequence names from a given DICOM-study until it finds a match for the `_ses-([a-zA-Z0-9]*)` pattern. This will assign the session label to the whole study (such behaviour is aimed to mimic heudiconv defaults). If the pattern can't be found, the session label is set to `unknown`.
 
+One thing to note - using Scout sequence for this purpose might not work, as Horos (?) groups them under Localizers name (and technically the plugin checks the name of a DicomDeries Horos object rather than the ProtocolName DICOM field).
+
 You may still rename subjects - see the description and examples below.
 
 ### Creating a fixed session label.
