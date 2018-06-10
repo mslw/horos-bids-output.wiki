@@ -15,11 +15,12 @@ Welcome to the osirix-bids-output wiki!
 * Fieldmaps are currently assumed to come in a form of a phasediff and 2 magnitude images, all with the same series name (this is what we get from our Siemens Trio scanner). A similar logic as above is applied to the triplets of series.
 * Task name will be added to JSON files accompanying bold files (in the obligatory TaskName field). Task label (part of filename) will be derived from task name by removing non-alphanumeric characters, as described in the BIDS spec. All other fields should be specified as labels.
 * Using task names from [Coginitive Atlas](https://www.cognitiveatlas.org) whenever possible is recommended.
+* You can save or load this mapping. For details go to [[Saving and loading the general mapping]], essentials are below.
+    * If you plan to export more subjects from a given experiment in the future, you can save the mapping you entered by clicking *Store mapping for later*. The plugin will prompt for a file name and location, and save the mapping in a JSON file. You can perform this step both before and after clicking *Save mapping and continue*.
+    * If you have a JSON file with a mapping, you can load it by clicking *Use stored mapping*. The plugin will take the information from this file, use it to annotate the series from the selected studies, and proceed to the next step.
 * Additionally, you can enter the minimum number of images in a bold series. The plugin will ignore bold runs with less than the given number of volumes (may be helpful in discarding re-started functional runs).
 * Clicking *Subject & session rules* will let you set session names and rename subjects. For a more detailed explanation, see the [[subject and session rules page|Subject and session labels]].
 * Clicking *Dataset description* will show a popover where you can fill in all fields of the obligatory dataset_description.json file. Of those fields, only two (Name and BIDS version) are required. You can skip writing the dataset_description.json file (e.g. when you are adding files to an already existing dataset) by ticking *don't create* in the popover. In the JSON file, *Authors* and *References and Links* fields should contain lists; you can separate the elements with a semi-colon (and no additional spaces).
-* If you plan to export more subjects from a given experiment in the future, you can save the mapping you entered by clicking *Store mapping for later*. The plugin will prompt for a file name and location, and save the mapping in a JSON file. You can perform this step both before and after clicking *Save mapping and continue*.
-* If you have a JSON file with a mapping, you can load it by clicking *Use stored mapping*. The plugin will take the information from this file, use it to annotate the series from the selected studies, and proceed to the next step.
 * Keep in mind that the plugin does not perform any validation of your input.
 
 3. A summary of found series will be presented:
@@ -27,7 +28,7 @@ Welcome to the osirix-bids-output wiki!
 
 If you see that something is wrong, you can close the summary, change the input in the previous window (General Mapping Window) and click *Save mapping and continue* once again.
 
-Set the path to dcm2niix. If an executable is found at `~/dcm2niix`, it will be filled in as default.
+After checking the summary, set the path to dcm2niix. If an executable is found at `~/dcm2niix`, it will be filled in as default.
 Set the path to where BIDS root will be located. You can create new directories.
 Optionally check "Use compression" to write .nii.gz files.
 Click "Export to BIDS". Wait as DICOMs are copied and dcm2niix is being called.
