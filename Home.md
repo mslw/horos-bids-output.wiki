@@ -6,6 +6,7 @@ Welcome to the osirix-bids-output wiki!
 
 2. Fill in information telling what each series (scan) name means, then click save mapping and continue.
 [[images/general_mapping_window.png]]
+* The list of possible suffixes is scrollable.
 * If no suffix is chosen, series with a given name will be omitted during export.
 * If a series with a given name occurs more than once for a given subject (and is not a fieldmap), there are two possibilities:
     * if run label was not specified, run numbers will be automatically generated
@@ -17,16 +18,23 @@ Welcome to the osirix-bids-output wiki!
 * Additionally, you can enter the minimum number of images in a bold series. The plugin will ignore bold runs with less than the given number of volumes (may be helpful in discarding re-started functional runs).
 * Clicking *Subject & session rules* will let you set session names and rename subjects. For a more detailed explanation, see the [[subject and session rules page|Subject and session labels]].
 * Clicking *Dataset description* will show a popover where you can fill in all fields of the obligatory dataset_description.json file. Of those fields, only two (Name and BIDS version) are required. You can skip writing the dataset_description.json file (e.g. when you are adding files to an already existing dataset) by ticking *don't create* in the popover. In the JSON file, *Authors* and *References and Links* fields should contain lists; you can separate the elements with a semi-colon (and no additional spaces).
+* If you plan to export more subjects from a given experiment in the future, you can save the mapping you entered by clicking *Store mapping for later*. The plugin will prompt for a file name and location, and save the mapping in a JSON file. You can perform this step both before and after clicking *Save mapping and continue*.
+* If you have a JSON file with a mapping, you can load it by clicking *Use stored mapping*. The plugin will take the information from this file, use it to annotate the series from the selected studies, and proceed to the next step.
 * Keep in mind that the plugin does not perform any validation of your input.
 
 3. A summary of found series will be presented:
 [[images/mapping_summary_window.png]]
+
+If you see that something is wrong, you can close the summary, change the input in the previous window (General Mapping Window) and click *Save mapping and continue* once again.
+
 Set the path to dcm2niix. If an executable is found at `~/dcm2niix`, it will be filled in as default.
 Set the path to where BIDS root will be located. You can create new directories.
 Optionally check "Use compression" to write .nii.gz files.
 Click "Export to BIDS". Wait as DICOMs are copied and dcm2niix is being called.
 
-4. Behind the scenes, the plugin works in the following way. First, it creates a temporary, hidden `.dicom` folder in the BIDS root. Then, one series at a time, it copies dicoms there, runs dcm2niix, and removes the copy of dicoms. Finally, the temporary folder is erased.
+The table you see will be saved in a .csv file under `~/HorosBidsOutput/export_YYYY-MM-DD_hhmmss.csv` (`~/` is your home directory, and the name of the file contains a date and time of the export). The `~/HorosBidsOutput` directory will be created if needed.
+
+4. Behind the scenes, the plugin works in the following way. First, it creates a temporary `dicom` folder in the `~/HorosBidsOutput` folder. Then, one series at a time, it creates symbolic links to dicom files in this location, runs dcm2niix, and removes the symlinks. Finally, the temporary folder is erased.
 
 5. The example BIDS folder looks as follows:
 [[images/tree.png]]
@@ -42,4 +50,4 @@ Click "Export to BIDS". Wait as DICOMs are copied and dcm2niix is being called.
 1. Not all BIDS suffixes and terms are available in the GUI.
 2. Field maps are handled only in the case of one phasediff and two magnitude images (based on the Siemens Trio output). Phasediff and magnitude are recognized based on the DICOM ImageType (0008, 0008) tag. Magnitude 1/2 are recognized based on the DICOM EchoTime (0018, 0081) tag, with index 1 assigned to the shorter TE.
 3. With several exceptions, the json sidecars are raw dcm2niix output. The exceptions are: EchoTime field (in phasediff sidecar), TaskName field (in bold sidecar) and the deletion of sidecars for magnitude images (fieldmap).
-4. As a feature, dcm2niix updates its defaults every time it is being run. The plugin calls dcm2niix with a fixed filename, so the defaults get overwritten. Later releases of dcm2niix will most likely implement a flag to disable this behaviour.
+4. As a feature, up to (and including) version 1.0.20171215 (December 15th 2017), dcm2niix updated its defaults every time it was being run. Version 1.0.20180328 (pre-release, March 28th 2018) introduced a flag to modify this behaviour, and by default the defaults are no longer changed. The plugin calls dcm2niix with a fixed filename, so with older dcm2niix versions the defaults will get overwritten by the last exported file. Consider using the latest dcm2niix release.
