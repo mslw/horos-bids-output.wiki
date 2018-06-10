@@ -14,16 +14,25 @@ Please note: this means that if the JSON file does not have an entry for a serie
 
 However, you may close the mapping summary and manually annotate the series missing from the JSON files (or do that before loading the JSON file).
 
+The contents of *Subjects and session rules* and *Dataset description* pop-ups are not saved, so you have to fill them in regardless. When appending subjects to a dataset, you may wish to choose to skip writing the dataset description file.
+
 ## Structure of the JSON file
 In most cases, you will use files created by the plugin. However, since they are simply a representation of a nested `NSDictionary` (where upper level keys are sequence names, lower level keys correspond to GUI columns, and all entries are strings), there is nothing stopping you from creating your own. An example file looks like this:
 
 ```
 {
-  "Localizers" : {
+  "t1_mpr_iso" : {
     "run" : "",
     "session" : "",
-    "suffix" : "",
+    "suffix" : "T1w",
     "task" : "",
+    "acq" : ""
+  },
+  "ep2d_bold_N_back" : {
+    "run" : "",
+    "session" : "",
+    "suffix" : "bold",
+    "task" : "n-back",
     "acq" : ""
   },
   "gre_field_mapping" : {
@@ -33,29 +42,29 @@ In most cases, you will use files created by the plugin. However, since they are
     "task" : "",
     "acq" : ""
   },
-  "ep2d_bold_N_back_1" : {
-    "run" : "1",
+  "ep2d_bold_stop_signal_1" : {
+    "run" : "",
     "session" : "",
     "suffix" : "bold",
-    "task" : "n-back",
+    "task" : "stop signal",
     "acq" : ""
   },
-  "ep2d_bold_N_back" : {
-    "run" : "2",
+  "Localizers" : {
+    "run" : "",
+    "session" : "",
+    "suffix" : "",
+    "task" : "",
+    "acq" : ""
+  },
+  "ep2d_bold_N_back_1" : {
+    "run" : "",
     "session" : "",
     "suffix" : "bold",
     "task" : "n-back",
     "acq" : ""
   },
   "ep2d_bold_stop_signal_2" : {
-    "run" : "2",
-    "session" : "",
-    "suffix" : "bold",
-    "task" : "stop signal",
-    "acq" : ""
-  },
-  "ep2d_bold_stop_signal_1" : {
-    "run" : "1",
+    "run" : "",
     "session" : "",
     "suffix" : "bold",
     "task" : "stop signal",
