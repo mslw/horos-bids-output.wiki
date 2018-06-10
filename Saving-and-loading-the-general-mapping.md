@@ -1,4 +1,4 @@
-# Saving and loading the general mapping ('config files')
+# Support for _config files_
 
 The plugin allows you to use JSON files to store the mapping from series names (a.k.a. scan names or protocol names) to DICOM entities for a given experiment. This may come especially useful if you create your dataset one subject at a time.
 
