@@ -36,16 +36,16 @@ The scans file contains relative file name and acquisition date/time of each ima
 
 Click "Export to BIDS". Wait as DICOMs are copied and dcm2niix is being called.
 
-4. The table you see will be saved in a .csv file under `~/HorosBidsOutput/export_YYYY-MM-DD_hhmmss.csv` (`~/` is your home directory, and the name of the file contains a date and time of the export) to allow inspection in the future. The `~/HorosBidsOutput` directory will be created if needed.
+The table you see will be saved in a .csv file under `~/HorosBidsOutput/export_YYYY-MM-DD_hhmmss.csv` (`~/` is your home directory, and the name of the file contains a date and time of the export) to allow inspection in the future. The `~/HorosBidsOutput` directory will be created if needed.
 
 In some cases, most notably when dcm2niix exits with a non-zero exit code (meaning that there was an error during export), the plugin will skip processing of a given series and proceed to the next one. At the end, `~/HorosBidsOutput/errors_YYYY-MM-DD_hhmmss` file listing all troublesome series will be created and the popup window will tell you that the export finished with errors.
 
-5. Behind the scenes, the plugin works in the following way. First, it creates a temporary `dicom` folder in the `~/HorosBidsOutput` folder. Then, one series at a time, it creates symbolic links to dicom files in this location, runs dcm2niix, and removes the symlinks. Finally, the temporary folder is erased.
+4. Behind the scenes, the plugin works in the following way. First, it creates a temporary `dicom` folder in the `~/HorosBidsOutput` folder. Then, one series at a time, it creates symbolic links to dicom files in this location, runs dcm2niix, and removes the symlinks. Finally, the temporary folder is erased.
 
-6. The example BIDS folder looks as follows:
+5. The example BIDS folder looks as follows:
 [[images/tree.png]]
 
-7. The result is a bare-bones BIDS dataset. The primary aim of the plugin is to help with exporting and sorting the imaging data. Although the output as it comes is likely to pass the [BIDS validator](https://github.com/INCF/bids-validator) without errors, some additional curation will be needed to make the dataset complete and useful. Follow the BIDS specification for the details. The most important points are listed below:
+6. The result is a bare-bones BIDS dataset. The primary aim of the plugin is to help with exporting and sorting the imaging data. Although the output as it comes is likely to pass the [BIDS validator](https://github.com/INCF/bids-validator) without errors, some additional curation will be needed to make the dataset complete and useful. Follow the BIDS specification for the details. The most important points are listed below:
 * First and foremost, task imaging data requires event .tsv files to be included (unless it is a resting state).
 * Task data json file contains raw dcm2niix output (i.e. the information found in dicom files), plus the `TaskName` field. Consider adding additional fields, in particular `TaskDescription` and `CogAtlasID`.
 * If you have multiple fieldmap runs, you should add the (optional) `IntendedFor` json field to link the fieldmap data to specific scans.
